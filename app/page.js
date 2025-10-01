@@ -114,6 +114,15 @@ export default function App() {
     }
   };
 
+  const getContext = () => ({
+    boardId: student.boardId,
+    subjectId: selectedSubject?.id,
+    board: student.board,
+    class: student.class,
+    subject: selectedSubject?.name || 'General',
+    sessionId: `session-${Date.now()}`
+  });
+
   const openTextbook = () => {
     if (selectedBook) {
       setCanvasData({
