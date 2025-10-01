@@ -3,13 +3,15 @@
 import { useState, useEffect } from 'react';
 import ChatInterface from '@/components/ChatInterface';
 import RightCanvas from '@/components/RightCanvas';
+import HomeDashboard from '@/components/HomeDashboard';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { BookOpen, Home, Calendar, BookMarked, GraduationCap, Menu, Bell } from 'lucide-react';
+import { BookOpen, Home, Calendar, BookMarked, GraduationCap, Bell } from 'lucide-react';
 
 export default function App() {
+  const [currentView, setCurrentView] = useState('home');
   const [canvasData, setCanvasData] = useState(null);
   const [student, setStudent] = useState({
     name: 'Student',
