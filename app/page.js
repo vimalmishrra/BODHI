@@ -176,27 +176,43 @@ export default function App() {
         {/* Left Sidebar */}
         <aside className="w-64 border-r bg-card p-4">
           <nav className="space-y-2">
-            <Button variant="ghost" className="w-full justify-start" disabled>
+            <Button 
+              variant={currentView === 'home' ? 'secondary' : 'ghost'} 
+              className="w-full justify-start"
+              onClick={() => setCurrentView('home')}
+            >
               <Home className="mr-2 h-4 w-4" />
               Home
             </Button>
             <Button 
-              variant="secondary" 
+              variant={currentView === 'textbooks' ? 'secondary' : 'ghost'} 
               className="w-full justify-start"
-              onClick={openTextbook}
+              onClick={() => setCurrentView('textbooks')}
             >
               <BookOpen className="mr-2 h-4 w-4" />
               Textbooks
             </Button>
-            <Button variant="ghost" className="w-full justify-start" disabled>
+            <Button 
+              variant={currentView === 'tuition' ? 'secondary' : 'ghost'} 
+              className="w-full justify-start"
+              onClick={() => setCurrentView('tuition')}
+            >
               <GraduationCap className="mr-2 h-4 w-4" />
               Tuition
             </Button>
-            <Button variant="ghost" className="w-full justify-start" disabled>
+            <Button 
+              variant={currentView === 'exams' ? 'secondary' : 'ghost'} 
+              className="w-full justify-start"
+              onClick={() => setCurrentView('exams')}
+            >
               <BookMarked className="mr-2 h-4 w-4" />
               Exams
             </Button>
-            <Button variant="ghost" className="w-full justify-start" disabled>
+            <Button 
+              variant={currentView === 'planner' ? 'secondary' : 'ghost'} 
+              className="w-full justify-start"
+              onClick={() => setCurrentView('planner')}
+            >
               <Calendar className="mr-2 h-4 w-4" />
               Planner
             </Button>
