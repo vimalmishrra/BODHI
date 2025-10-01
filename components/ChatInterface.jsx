@@ -131,11 +131,11 @@ export default function ChatInterface({ onResponse, context }) {
             </Card>
           </div>
         )}
-        <div ref={messagesEndRef} />
-      </div>
+        </div>
+      </ScrollArea>
 
-      {/* Input */}
-      <form onSubmit={handleSubmit} className="p-4 border-t">
+      {/* Input - Fixed at Bottom */}
+      <form onSubmit={handleSubmit} className="p-4 border-t bg-background">
         <div className="flex gap-2">
           <Input
             value={input}
