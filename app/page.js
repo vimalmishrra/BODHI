@@ -240,17 +240,53 @@ export default function App() {
 
         {/* Center Chat Area */}
         <main className={`flex-1 flex flex-col ${canvasData ? 'lg:w-1/2' : ''}`}>
-          <ChatInterface 
-            onResponse={handleChatResponse}
-            context={{
-              boardId: student.boardId,
-              subjectId: selectedSubject?.id,
-              board: student.board,
-              class: student.class,
-              subject: selectedSubject?.name || 'General',
-              sessionId: `session-${Date.now()}`
-            }}
-          />
+          {currentView === 'home' && (
+            <HomeDashboard student={student} onNavigate={(view) => setCurrentView(view)} />
+          )}
+          {currentView === 'textbooks' && (
+            <ChatInterface 
+              onResponse={handleChatResponse}
+              context={getContext()}
+            />
+          )}
+          {currentView === 'tuition' && (
+            <div className="p-6">
+              <h2 className="text-2xl font-bold mb-4">Tuition Arena</h2>
+              <ChatInterface onResponse={() => {}} context={getContext()} />
+            </div>
+          )}
+          {currentView === 'exams' && (
+            <div className="p-6 overflow-y-auto">
+              <h2 className="text-2xl font-bold mb-4">Exams & Practice</h2>
+              <Card className="mb-4">
+                <CardContent className="p-4">
+                  <p className="font-semibold">Math Unit Test - 5 days left</p>
+                  <p className="text-sm text-muted-foreground">Chapters 1-5</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="font-semibold">Science Practical - 12 days left</p>
+                  <p className="text-sm text-muted-foreground">Lab Assessment</p>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+          {currentView === 'planner' && (
+            <div className="p-6 overflow-y-auto">
+              <h2 className="text-2xl font-bold mb-4">Study Planner</h2>
+              <Card className="mb-4">
+                <CardContent className="p-4">
+                  <p className="font-semibold">Today's Schedule</p>
+                  <div className="mt-3 space-y-2">
+                    <div className="p-2 bg-blue-50 rounded">4:00 PM - Math Tuition</div>
+                    <div className="p-2 bg-green-50 rounded">6:00 PM - Science Study</div>
+                    <div className="p-2 bg-purple-50 rounded">8:00 PM - Geography Revision</div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
         </main>
 
         {/* Right Canvas (Dynamic) */}
