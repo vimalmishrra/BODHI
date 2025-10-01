@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import ChatInterface from '@/components/ChatInterface';
 import RightCanvas from '@/components/RightCanvas';
 import HomeDashboard from '@/components/HomeDashboard';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
