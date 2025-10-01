@@ -2,9 +2,10 @@
 import sys
 import json
 import os
+import asyncio
 from emergentintegrations.llm.chat import LlmChat, UserMessage
 
-def generate_response(message, system_message, session_id):
+async def generate_response(message, system_message, session_id):
     try:
         api_key = os.getenv('EMERGENT_LLM_KEY', 'sk-emergent-525B77aA0322eFcEb5')
         
@@ -15,7 +16,7 @@ def generate_response(message, system_message, session_id):
         ).with_model('openai', 'gpt-4o-mini')
         
         user_message = UserMessage(text=message)
-        response = chat.send_message(user_message)
+        response = await chat.send_message(user_message)
         
         return {'success': True, 'response': response}
     except Exception as e:
@@ -29,5 +30,5 @@ if __name__ == '__main__':
     system_message = input_data.get('system_message', 'You are a helpful AI tutor.')
     session_id = input_data.get('session_id', 'default')
     
-    result = generate_response(message, system_message, session_id)
+    result = asyncio.run(generate_response(message, system_message, session_id))
     print(json.dumps(result))
